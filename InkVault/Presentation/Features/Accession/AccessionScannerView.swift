@@ -21,6 +21,7 @@ struct AccessionScannerView: View {
                             .frame(height: 280)
                         BarcodeCaptureBridge(onDigits: { code in Task { await resolve(code) } },
                                              onAuthChange: { camStatus = $0 })
+                            .id(camStatus)
                             .frame(height: 280)
                         scanFrame
                     }
@@ -50,7 +51,7 @@ struct AccessionScannerView: View {
             }
             .background(VaultPalette.parchment)
             .navigationDestination(for: FolioBrief.self) { FolioRecordView(brief: $0) }
-            .onAppear { camStatus = AVCaptureDevice.authorizationStatus(for: .video) }
+            .onAppear { refreshCameraPermission(requestIfNeeded: true) }
         }
     }
 
@@ -69,16 +70,36 @@ struct AccessionScannerView: View {
     @ViewBuilder
     private var camPermissionBlock: some View {
         switch camStatus {
-        case .authorized: EmptyView()
+        case .authorized:
+            EmptyView()
         case .notDetermined:
-            VaultSecondaryButton(caption: "Enable Camera") {
-                AVCaptureDevice.requestAccess(for: .video) { _ in
-                    DispatchQueue.main.async { camStatus = AVCaptureDevice.authorizationStatus(for: .video) }
+            Text("Allow camera access when prompted to scan barcodes.")
+                .font(.footnote)
+                .foregroundStyle(VaultPalette.slate)
+        case .denied, .restricted:
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Camera access is off. Manual entry remains accessible.")
+                    .font(.footnote)
+                    .foregroundStyle(VaultPalette.slate)
+                Button("Open Settings") {
+                    guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                    UIApplication.shared.open(url)
                 }
+                .font(.footnote.weight(.semibold))
             }
-        default:
-            Text("Camera unavailable. Manual entry remains accessible.")
-                .font(.footnote).foregroundStyle(VaultPalette.slate)
+        @unknown default:
+            EmptyView()
+        }
+    }
+
+    private func refreshCameraPermission(requestIfNeeded: Bool) {
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        camStatus = status
+        guard requestIfNeeded, status == .notDetermined else { return }
+        AVCaptureDevice.requestAccess(for: .video) { _ in
+            DispatchQueue.main.async {
+                camStatus = AVCaptureDevice.authorizationStatus(for: .video)
+            }
         }
     }
 
