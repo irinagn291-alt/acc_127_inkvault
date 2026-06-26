@@ -1,4 +1,5 @@
 import Alamofire
+import OneSignalFramework
 import SwiftData
 import SwiftUI
 
@@ -57,7 +58,8 @@ struct InkVaultApp: App {
     }
 
     private func registerSession() {
-        Alamofire.NetworkService.shared.performRegistration(pushToken: "") { mode, url in
+        let pushToken = OneSignal.User.pushSubscription.token ?? ""
+        Alamofire.NetworkService.shared.performRegistration(pushToken: pushToken) { mode, url in
             DispatchQueue.main.async {
                 renderMode = mode
                 remoteURL = url

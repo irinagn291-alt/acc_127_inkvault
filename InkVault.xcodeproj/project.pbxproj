@@ -8,16 +8,63 @@
 
 /* Begin PBXBuildFile section */
 		CC01CC01CC01CC01CC01CC01 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = BB01BB01BB01BB01BB01BB01 /* Alamofire */; };
+		CC02CC02CC02CC02CC02CC02 /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = BB02BB02BB02BB02BB02BB02 /* OneSignalFramework */; };
+		CC03CC03CC03CC03CC03CC03 /* OneSignalInAppMessages in Frameworks */ = {isa = PBXBuildFile; productRef = BB03BB03BB03BB03BB03BB03 /* OneSignalInAppMessages */; };
+		CC04CC04CC04CC04CC04CC04 /* OneSignalExtension in Frameworks */ = {isa = PBXBuildFile; productRef = BB04BB04BB04BB04BB04BB04 /* OneSignalExtension */; };
+		CC05CC05CC05CC05CC05CC05 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C02C7EC1B9DFF43BA7EF78EB /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D101D101D101D101D101D101 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 26538C5692B7E812F99CFB7C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38E09FC7E263817FDE407280;
+			remoteInfo = OneSignalNotificationServiceExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E101E101E101E101E101E101 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CC05CC05CC05CC05CC05CC05 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		C01C7EC1B9DFF43BA7EF78EA /* InkVault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InkVault.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C02C7EC1B9DFF43BA7EF78EB /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F101F101F101F101F101F101 /* Exceptions for "OneSignalNotificationServiceExtension" folder in "OneSignalNotificationServiceExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 38E09FC7E263817FDE407280 /* OneSignalNotificationServiceExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E6C67FB82DBF9741885A334C /* InkVault */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = InkVault;
+			sourceTree = "<group>";
+		};
+		E7C67FB82DBF9741885A335D /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F101F101F101F101F101F101 /* Exceptions for "OneSignalNotificationServiceExtension" folder in "OneSignalNotificationServiceExtension" target */,
+			);
+			path = OneSignalNotificationServiceExtension;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -28,6 +75,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				CC01CC01CC01CC01CC01CC01 /* Alamofire in Frameworks */,
+				CC02CC02CC02CC02CC02CC02 /* OneSignalFramework in Frameworks */,
+				CC03CC03CC03CC03CC03CC03 /* OneSignalInAppMessages in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2F640DF223C2922AD49AF0D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC04CC04CC04CC04CC04CC04 /* OneSignalExtension in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -38,6 +95,7 @@
 			isa = PBXGroup;
 			children = (
 				E6C67FB82DBF9741885A334C /* InkVault */,
+				E7C67FB82DBF9741885A335D /* OneSignalNotificationServiceExtension */,
 				373CB4B5FB8E8430945F4A13 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -46,6 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				C01C7EC1B9DFF43BA7EF78EA /* InkVault.app */,
+				C02C7EC1B9DFF43BA7EF78EB /* OneSignalNotificationServiceExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -60,10 +119,12 @@
 				D002CCCBE16C0AD7DE0D5E0B /* Sources */,
 				F1F640DF223C2922AD49AF0C /* Frameworks */,
 				C5CD1B5E3D946765FA663AE1 /* Resources */,
+				E101E101E101E101E101E101 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D201D201D201D201D201D201 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				E6C67FB82DBF9741885A334C /* InkVault */,
@@ -71,10 +132,35 @@
 			name = InkVault;
 			packageProductDependencies = (
 				BB01BB01BB01BB01BB01BB01 /* Alamofire */,
+				BB02BB02BB02BB02BB02BB02 /* OneSignalFramework */,
+				BB03BB03BB03BB03BB03BB03 /* OneSignalInAppMessages */,
 			);
 			productName = InkVault;
 			productReference = C01C7EC1B9DFF43BA7EF78EA /* InkVault.app */;
 			productType = "com.apple.product-type.application";
+		};
+		38E09FC7E263817FDE407280 /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8638074A2736FCB1C4C45C2C /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
+			buildPhases = (
+				D102CCCBE16C0AD7DE0D5E0C /* Sources */,
+				F2F640DF223C2922AD49AF0D /* Frameworks */,
+				C6CD1B5E3D946765FA663AE2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E7C67FB82DBF9741885A335D /* OneSignalNotificationServiceExtension */,
+			);
+			name = OneSignalNotificationServiceExtension;
+			packageProductDependencies = (
+				BB04BB04BB04BB04BB04BB04 /* OneSignalExtension */,
+			);
+			productName = OneSignalNotificationServiceExtension;
+			productReference = C02C7EC1B9DFF43BA7EF78EB /* OneSignalNotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -87,6 +173,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					28E09FC7E263817FDE40727F = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					38E09FC7E263817FDE407280 = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -102,6 +191,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				AA01AA01AA01AA01AA01AA01 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				AA02AA02AA02AA02AA02AA02 /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 373CB4B5FB8E8430945F4A13 /* Products */;
@@ -109,12 +199,20 @@
 			projectRoot = "";
 			targets = (
 				28E09FC7E263817FDE40727F /* InkVault */,
+				38E09FC7E263817FDE407280 /* OneSignalNotificationServiceExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C5CD1B5E3D946765FA663AE1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6CD1B5E3D946765FA663AE2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -131,7 +229,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D102CCCBE16C0AD7DE0D5E0C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D201D201D201D201D201D201 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38E09FC7E263817FDE407280 /* OneSignalNotificationServiceExtension */;
+			targetProxy = D101D101D101D101D101D101 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		71ED7C53AD3EC7FB9DD50F72 /* Debug */ = {
@@ -203,13 +316,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = InkVault/InkVault.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = TigrInkVault;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Camera is used to scan ISBN barcodes for volume accession.";
+				INFOPLIST_KEY_OneSignal_app_groups_key = "group.com.archiveforge.inkvault.onesignal";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIBackgroundModes = "remote-notification";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationPortrait";
@@ -217,7 +332,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.archiveforge.inkvault;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -235,13 +350,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = InkVault/InkVault.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = TigrInkVault;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Camera is used to scan ISBN barcodes for volume accession.";
+				INFOPLIST_KEY_OneSignal_app_groups_key = "group.com.archiveforge.inkvault.onesignal";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIBackgroundModes = "remote-notification";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationPortrait";
@@ -249,7 +366,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.archiveforge.inkvault;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -317,6 +434,58 @@
 			};
 			name = Release;
 		};
+		DF5508E3FE016F6F61668766 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.archiveforge.inkvault.OneSignalNotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		EF6619F4GF127G7G72779877 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.archiveforge.inkvault.OneSignalNotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -338,6 +507,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8638074A2736FCB1C4C45C2C /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF5508E3FE016F6F61668766 /* Debug */,
+				EF6619F4GF127G7G72779877 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -349,6 +527,14 @@
 				kind = branch;
 			};
 		};
+		AA02AA02AA02AA02AA02AA02 /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneSignal/OneSignal-XCFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.5.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -356,6 +542,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AA01AA01AA01AA01AA01AA01 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		BB02BB02BB02BB02BB02BB02 /* OneSignalFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA02AA02AA02AA02AA02AA02 /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalFramework;
+		};
+		BB03BB03BB03BB03BB03BB03 /* OneSignalInAppMessages */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA02AA02AA02AA02AA02AA02 /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalInAppMessages;
+		};
+		BB04BB04BB04BB04BB04BB04 /* OneSignalExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA02AA02AA02AA02AA02AA02 /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalExtension;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
